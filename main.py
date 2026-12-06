@@ -1,35 +1,38 @@
-#!/usr/bin/env python3
-"""One Line Only: The Late-for-Work Excuse Contest.
+"""One Line Only: The Late-for-Work Excuse Contest — entry writer.
 
-Writes the single-line late-for-work excuse to entry.txt in
-MAKEFUN_OUTPUT_DIR (default /output).
+Writes a single line, an excuse for being late to work, to
+<MAKEFUN_OUTPUT_DIR>/entry.txt (default /output).
 """
+
 import os
-import stat
 
-ENTRY = "Sorry I'm late \u2014 my dog hid my left shoe, then sat on the right one and stared at me until I apologised to the dog."
+ENTRY = (
+    "Sorry I'm late, the elevator got stuck because a pigeon decided "
+    "to host a wedding ceremony on the ceiling."
+)
+# 106 chars, one line: the lift is stuck, and the cause is a pigeon
+# hosting a wedding on the ceiling — an absurd escalation with one
+# concrete, visual detail, spoken straight-faced at the office door.
 
 
-def main() -> None:
-    text = ENTRY
-    # Gate: UTF-8 text of 1 to 120 characters, single non-blank line.
-    # Measured length of ENTRY: 115 chars.
-    assert isinstance(text, str) and text.strip(), "entry must be non-blank"
-    assert text == text.strip(), "entry must have no leading/trailing whitespace"
-    assert 1 <= len(text) <= 120, f"entry is {len(text)} chars, gate is 1-120"
-    assert "\n" not in text, "entry must be a single line"
+def main():
+    # Gate: 1-120 characters, a single non-blank line.
+    assert 1 <= len(ENTRY) <= 120, f"entry length {len(ENTRY)} outside 1-120"
+    assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be a single line"
+    assert ENTRY.strip(), "entry must not be only whitespace"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
+        f.write(ENTRY)
     os.chmod(path, 0o644)
 
-    # Readback check: what we wrote is exactly what we decided.
-    with open(path, "r", encoding="utf-8") as f:
-        assert f.read() == text, "readback mismatch"
-    assert stat.S_IMODE(os.stat(path).st_mode) == 0o644
+    # Round-trip check: what was written is exactly the gated entry.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == ENTRY, "round-trip mismatch"
+    assert len(written) == 106, f"expected 106 chars, got {len(written)}"
 
 
 if __name__ == "__main__":
