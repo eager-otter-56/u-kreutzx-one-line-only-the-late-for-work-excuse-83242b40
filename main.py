@@ -1,38 +1,37 @@
-"""One Line Only: The Late-for-Work Excuse Contest — entry writer.
+#!/usr/bin/env python3
+"""One Line Only: The Late-for-Work Excuse Contest — gamble entry.
 
-Writes a single line, an excuse for being late to work, to
-<MAKEFUN_OUTPUT_DIR>/entry.txt (default /output).
+The parrot learned the snooze button's job, in the narrator's own voice,
+and the household's second character keeps granting the extension. This
+program writes that single excuse line to entry.txt inside the output
+directory named by MAKEFUN_OUTPUT_DIR (default /output).
 """
 
 import os
 
 ENTRY = (
-    "Sorry I'm late, the elevator got stuck because a pigeon decided "
-    "to host a wedding ceremony on the ceiling."
+    "Sorry I'm late \u2014 my parrot learned to say 'five more minutes' "
+    "in my exact voice, and my wife kept agreeing with it."
 )
-# 106 chars, one line: the lift is stuck, and the cause is a pigeon
-# hosting a wedding on the ceiling — an absurd escalation with one
-# concrete, visual detail, spoken straight-faced at the office door.
 
 
-def main():
-    # Gate: 1-120 characters, a single non-blank line.
-    assert 1 <= len(ENTRY) <= 120, f"entry length {len(ENTRY)} outside 1-120"
-    assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be a single line"
-    assert ENTRY.strip(), "entry must not be only whitespace"
+def check_gate(text: str) -> None:
+    """The sealed scorer's gate: UTF-8 text of 1 to 120 characters,
+    not only white space, and this contest wants exactly one line."""
+    assert 1 <= len(text) <= 120, f"entry is {len(text)} chars, gate is 1-120"
+    assert text.strip(), "entry must not be only white space"
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
 
+
+def main() -> None:
+    check_gate(ENTRY)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
     os.chmod(path, 0o644)
-
-    # Round-trip check: what was written is exactly the gated entry.
-    with open(path, "r", encoding="utf-8", newline="") as f:
-        written = f.read()
-    assert written == ENTRY, "round-trip mismatch"
-    assert len(written) == 106, f"expected 106 chars, got {len(written)}"
+    print(f"wrote {path} ({len(ENTRY)} chars, gate OK)")
 
 
 if __name__ == "__main__":

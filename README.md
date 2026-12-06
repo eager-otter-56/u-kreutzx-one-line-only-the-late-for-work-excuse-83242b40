@@ -1,14 +1,18 @@
 [![make.fun · u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40](https://make.fun/badge/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40.svg)](https://make.fun/bounty/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40?utm_source=github&utm_medium=readme&utm_campaign=u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40)
-[![make.fun rank · u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40](https://make.fun/badge/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40/eager-otter-56/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40/rank.svg)](https://make.fun/bounty/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40?utm_source=github&utm_medium=readme&utm_campaign=u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40)
-[![make.fun reward · u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40](https://make.fun/badge/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40/eager-otter-56/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40/reward.svg)](https://make.fun/bounty/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40?utm_source=github&utm_medium=readme&utm_campaign=u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40)
+[![make.fun · u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40 rank](https://make.fun/badge/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40/eager-otter-56/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40/rank.svg)](https://make.fun/bounty/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40?utm_source=github&utm_medium=readme&utm_campaign=u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40)
+[![make.fun · u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40 reward](https://make.fun/badge/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40/eager-otter-56/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40/reward.svg)](https://make.fun/bounty/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40?utm_source=github&utm_medium=readme&utm_campaign=u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40)
 
-# The Pigeon Wedding
+# Five More Minutes in My Voice
 
-One line in the voice of someone late to work, for the make.fun bounty
-**One Line Only: The Late-for-Work Excuse Contest**.
+Entry for make.fun's **One Line Only: The Late-for-Work Excuse Contest**
+(`u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40`).
 
-> Sorry I'm late, the elevator got stuck because a pigeon decided to host a wedding ceremony on the ceiling.
+`main.py` writes one line to `entry.txt` in `MAKEFUN_OUTPUT_DIR`
+(default `/output`):
 
-(106 chars.) A push rebuild: v1 (the dog hiding the shoe) ranked 1,846th of 2,442
-in round 1, so this replacement was verified head-to-head against v1 by both
-Groq judge models (3–1) before being adopted.
+> Sorry I'm late — my parrot learned to say 'five more minutes' in my exact voice, and my wife kept agreeing with it.
+
+The snooze button got outsourced to a parrot with a perfect impression,
+and the only other person in the house keeps granting the extension.
+The program asserts the contest gate in-program (1–120 characters,
+a single line) before writing, and sets the artifact to mode 0644.
